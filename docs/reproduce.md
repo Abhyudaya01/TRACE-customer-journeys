@@ -62,10 +62,10 @@ patience 2, best epoch kept. On Zaratan the GPU jobs use a MIG slice (`gpu:a100_
 | `itransformer` | 1, 2, 3 | ✅ | `python scripts/train_transformer.py --model itransformer --data-dir data/processed/criteo_w12h --seed K --save-predictions results/predictions` (`train_window_model.sbatch itransformer criteo_w12h "1 2 3"`) |
 | `lu_kannan` | 1, 2, 3 | ✅ | same with `--model lu_kannan` |
 | `lstm` | 1, 2, 3 | ✅ | same with `--model lstm` |
-| `patchtst` | 1, 2, 3 | pending | same with `--model patchtst` |
+| `patchtst` | 1, 2, 3 | ✅ (#16) | same with `--model patchtst` |
 | `itransformer_w6h` | 1 | ✅ | same with `--data-dir data/processed/criteo_w6h_in_w12h` (window-length ablation, `docs/window_length_ablation.md`) |
-| `lu_kannan_h1`, `_h2`, `_h3` | 1 | pending | `--model lu_kannan --seed 1 --heads 1 2 3` (head ablation; `lu_kannan` seed 1 is heads = 4) |
-| `lu_kannan_uniform`, `_amortized` | 1 | pending | `--model lu_kannan --seed 1 --weighting uniform amortized` (customer-weighting ablation; `lu_kannan` = `per_user`) |
+| `lu_kannan_h1`, `_h2`, `_h3` | 1 | ✅ (#16) | `--model lu_kannan --seed 1 --heads 1 2 3` (head ablation; `lu_kannan` seed 1 is heads = 4) |
+| `lu_kannan_uniform`, `_amortized` | 1 | ✅ (#16) | `--model lu_kannan --seed 1 --weighting uniform amortized` (customer-weighting ablation; `lu_kannan` = `per_user`) |
 | `darnn` | 1 | pending | `sbatch scripts/zaratan/train_darnn.sbatch` (`docs/darnn_protocol.md`) |
 
 The Zaratan job for any window model is
