@@ -42,6 +42,8 @@ mlruns/
 results/**/*.csv
 # ...except the team's one results table (docs/results_table.md), which is small and shared
 !results/tables/results.csv
+# ...and each benchmark dataset's own results table (results/tables/benchmarks/<dataset>/results.csv)
+!results/tables/benchmarks/*/results.csv
 results/**/*.parquet
 results/**/*.npy
 results/**/*.npz

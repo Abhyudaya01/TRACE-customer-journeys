@@ -1,0 +1,17 @@
+model,seed,split,config,history,pr_auc,pr_auc_lift,roc_auc,top_decile_gain,base_rate,n_positions,n_positives,source,run_where,hardware,gpu_hours,git_commit,trained_on,notes,scored_on
+gbdt,42,chrono_test,neg1pct,w12h_features,0.0888888,622.421,0.936039,0.81875,0.000142811,3361078,480,scripts/run_baselines.py,colab,cpu,0,2390b28,2026-11-30,,2026-12-01
+itransformer,1,chrono_test,neg1pct,w12h_14lags,0.112637,788.713,0.940541,0.825,0.000142811,3361078,480,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.021,2390b28,2026-11-30,"best epoch 7/9, model seed 1",2026-12-01
+logistic,42,chrono_test,neg1pct,w12h_features,0.0704517,493.32,0.93758,0.820833,0.000142811,3361078,480,scripts/run_baselines.py,colab,cpu,0,2390b28,2026-11-30,,2026-12-01
+lstm,1,chrono_test,neg1pct,w12h_14lags,0.0907782,635.651,0.938583,0.825,0.000142811,3361078,480,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.0102,2390b28,2026-11-30,"best epoch 10/10, model seed 1",2026-12-01
+lu_kannan,1,chrono_test,neg1pct,w12h_14lags,0.0899124,629.589,0.936857,0.810417,0.000142811,3361078,480,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.012,2390b28,2026-11-30,"best epoch 3/5, model seed 1",2026-12-01
+lu_kannan_uniform,1,chrono_test,neg1pct,w12h_14lags,0.106209,743.701,0.943376,0.84375,0.000142811,3361078,480,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.015,2390b28,2026-11-30,"best epoch 7/9, model seed 1",2026-12-01
+patchtst,1,chrono_test,neg1pct,w12h_14lags,0.121671,851.968,0.941094,0.829167,0.000142811,3361078,480,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.0226,2390b28,2026-11-30,"best epoch 9/10, model seed 1",2026-12-01
+recency,42,chrono_test,neg1pct,w12h_features,0.032166,225.234,0.924104,0.785417,0.000142811,3361078,480,scripts/run_baselines.py,colab,cpu,0,2390b28,2026-11-30,"deterministic rule, no training",2026-12-01
+gbdt,42,user_test,neg1pct,w12h_features,0.084595,542.259,0.918465,0.75985,0.000156005,3416561,533,scripts/run_baselines.py,colab,cpu,0,2390b28,2026-11-30,,2026-12-01
+itransformer,1,user_test,neg1pct,w12h_14lags,0.1046,670.491,0.927284,0.797373,0.000156005,3416561,533,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.0207,2390b28,2026-11-30,"best epoch 7/9, model seed 1",2026-12-01
+logistic,42,user_test,neg1pct,w12h_features,0.0662181,424.462,0.914303,0.763602,0.000156005,3416561,533,scripts/run_baselines.py,colab,cpu,0,2390b28,2026-11-30,,2026-12-01
+lstm,1,user_test,neg1pct,w12h_14lags,0.0757393,485.493,0.919164,0.769231,0.000156005,3416561,533,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.0092,2390b28,2026-11-30,"best epoch 7/9, model seed 1",2026-12-01
+lu_kannan,1,user_test,neg1pct,w12h_14lags,0.0885872,567.849,0.921017,0.787992,0.000156005,3416561,533,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.0116,2390b28,2026-11-30,"best epoch 3/5, model seed 1",2026-12-01
+lu_kannan_uniform,1,user_test,neg1pct,w12h_14lags,0.0944628,605.512,0.92164,0.795497,0.000156005,3416561,533,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.0153,2390b28,2026-11-30,"best epoch 8/10, model seed 1",2026-12-01
+patchtst,1,user_test,neg1pct,w12h_14lags,0.11139,714.019,0.924003,0.787992,0.000156005,3416561,533,scripts/train_transformer.py,colab,NVIDIA A100-SXM4-40GB,0.0222,2390b28,2026-11-30,"best epoch 8/10, model seed 1",2026-12-01
+recency,42,user_test,neg1pct,w12h_features,0.0193162,123.818,0.90116,0.741088,0.000156005,3416561,533,scripts/run_baselines.py,colab,cpu,0,2390b28,2026-11-30,"deterministic rule, no training",2026-12-01
