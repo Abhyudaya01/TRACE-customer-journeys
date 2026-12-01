@@ -29,6 +29,21 @@ The primary research direction adapts the heterogeneous multi-head self-attentio
 - LoRA / parameter-efficient fine-tuning experiments
 - DeepCausalMMM on synthetic MMM data
 
+## Reproducing the results
+
+[`docs/reproduce.md`](docs/reproduce.md) lists the exact command behind every row of the results
+table (`results/tables/results.csv`), from the raw data to the confidence intervals, plus a
+5-minute check of the whole pipeline on a 2% user sample:
+
+```bash
+python scripts/prepare_criteo.py --all-windows                     # data -> data/processed/
+python scripts/run_baselines.py --data-dir data/processed/criteo_w12h --neg-rate 0.01 \
+    --skip-campaign --save-predictions results/predictions          # logistic, GBDT, recency
+python scripts/train_transformer.py --model lu_kannan --data-dir data/processed/criteo_w12h \
+    --seed 1 --save-predictions results/predictions                 # also itransformer, patchtst, lstm
+python scripts/evaluate_predictions.py --split chrono_test         # CIs, subgroups, results.csv (and user_test)
+```
+
 ## Primary dataset
 
 **Criteo Attribution Modeling for Bidding**

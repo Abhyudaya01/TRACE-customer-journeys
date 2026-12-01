@@ -53,3 +53,6 @@ logs/
 # Saved predictions (20M rows per file; keep on Zaratan scratch)
 results/predictions/*
 !results/predictions/README.md
+
+# Quick-check / demo output (docs/reproduce.md section 0)
+results/quickcheck/
