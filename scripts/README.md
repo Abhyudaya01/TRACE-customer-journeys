@@ -15,6 +15,9 @@ Available:
   the same budget: at most 10 epochs, early stopping with patience 2. Ablations: `--heads 1 2 3 4`,
   `--weighting per_user uniform amortized` (Lu & Kannan), `--patches 2:2 4:2` (PatchTST); each
   setting gets its own prediction name (`lu_kannan_h1`, `lu_kannan_uniform`, ...)
+- `train_window_baselines.py` — GBDT and logistic regression on the same window features as the
+  Transformers (the Colab baselines notebook's versions, identical results with `--seed 42`), with
+  seeds and prediction files `gbdt_window` / `logistic_window`
 - `zaratan/train_window_model.sbatch` — any window model, seeds and extra arguments, on the GPU partition
 - `zaratan/train_itransformer.sbatch` — iTransformer seeds on the GPU partition (12h or 6h-input data)
 
