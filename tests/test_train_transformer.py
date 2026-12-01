@@ -274,3 +274,35 @@ def test_lu_kannan_unseen_customers_get_mean_weights():
     assert torch.allclose(om[3], mean) and torch.allclose(om[4], mean)
     m.train()                                            # training: every customer uses its own weights
     assert torch.allclose(m.omega(tok, {"u": torch.arange(5)}), m.theta.weight.softmax(-1))
+
+
+def test_window_baselines_script(datasets, tmp_path):
+    """scripts/train_window_baselines.py: GBDT + logistic on window features, own prediction names."""
+    def run(seed):
+        out = subprocess.run([sys.executable, str(REPO / "scripts" / "train_window_baselines.py"),
+                              "--model", "gbdt", "logistic", "--data-dir", str(datasets["d12"]), "--seed", str(seed),
+                              "--neg-rate", "0.5", "--out-dir", str(tmp_path / "out"),
+                              "--save-predictions", str(tmp_path / "pred")], capture_output=True, text=True, cwd=REPO)
+        assert out.returncode == 0, out.stdout[-2000:] + out.stderr[-3000:]
+    run(1)
+    run(2)
+    pos = datasets["coarse"]["positions"]
+    for prot, split, col in (("chronological", "chrono_test", "time_split"),
+                             ("user_disjoint", "user_test", "user_group")):
+        test = pos.loc[pos[col] == "test", ["uid", "window"]]
+        for name in ("gbdt_window", "logistic_window"):
+            r = json.loads((tmp_path / "out" / "raw" / f"{prot}_{name}_seed1.json").read_text())
+            assert 0 <= r["pr_auc"] <= 1 and r["n_features"] > 14 * 7 + 7       # 14x7 series + 7 sums + static
+            _check_predictions(tmp_path / "pred" / f"{name}__seed1__{split}.parquet", test, r["n_test"])
+            if HAS_RESULTS_TABLE:
+                side = json.loads((tmp_path / "pred" / f"{name}__seed1__{split}.meta.json").read_text())
+                assert side["history"] == "w12h_14lags" and side["source"] == "scripts/train_window_baselines.py"
+    a = pd.read_parquet(tmp_path / "pred" / "gbdt_window__seed1__chrono_test.parquet")
+    b = pd.read_parquet(tmp_path / "pred" / "gbdt_window__seed2__chrono_test.parquet")
+    assert not np.allclose(a["score"], b["score"])                 # each seed: its own negative sample
+    ev = subprocess.run([sys.executable, str(REPO / "scripts" / "evaluate_predictions.py"),
+                         "--data-dir", str(datasets["d12"]), "--split", "chrono_test", "--pred-dir", str(tmp_path / "pred"),
+                         "--out-dir", str(tmp_path / "eval"), "--n-boot", "5", "--subgroup-n-boot", "5"],
+                        capture_output=True, text=True, cwd=REPO)
+    assert ev.returncode == 0, ev.stderr[-3000:]
+    assert {"gbdt_window", "logistic_window"} <= set(pd.read_csv(tmp_path / "eval" / "conversion_ci_chrono_test.csv")["model"])
