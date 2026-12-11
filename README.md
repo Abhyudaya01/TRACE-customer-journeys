@@ -25,7 +25,7 @@ journey data, and multi-behavior sequential recommendation (Retailrocket, Taobao
 - **Ablations:** attention-head count, customer-specific head weights, 6-hour vs. 12-hour windows.
 - **Benchmarks:** the same window models on Retailrocket.
 - **Marketing-mix extension:** DeepCausalMMM on PySiMMMulator synthetic data (`notebooks/MMM_PySiMMMulator.ipynb`).
-- - **TRACE:** code in [`TRACE/`](TRACE/README.md): experiment scripts, a reproduction runner and recorded reference metrics for attribution, transfer, MBSR and parameter-matched controls. The forecasting model code is included ([`TRACE/scripts/A09_A11_TRACE_Forecasting.py`](TRACE/scripts/A09_A11_TRACE_Forecasting.py)), but the original training run, LightGBM fusion and trained checkpoint behind the reported 12-hour results are not yet uploaded. [`STAJT/`](STAJT/README.md) holds Shashank's earlier event-level model.
+- **TRACE:** code in [`TRACE/`](TRACE/README.md): experiment scripts, a reproduction runner and recorded reference metrics for attribution, transfer, MBSR and parameter-matched controls. The forecasting model code is included ([`TRACE/scripts/A09_A11_TRACE_Forecasting.py`](TRACE/scripts/A09_A11_TRACE_Forecasting.py)), but the original training run, LightGBM fusion and trained checkpoint behind the reported 12-hour results are not yet uploaded. [`STAJT/`](STAJT/README.md) holds Shashank's earlier event-level model.
 
 ## Main results (12-hour conversion, chronological test: 20,121,228 windows, 0.188% positive)
 
