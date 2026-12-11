@@ -29,6 +29,10 @@ The primary research direction adapts the heterogeneous multi-head self-attentio
 - LoRA / parameter-efficient fine-tuning experiments
 - DeepCausalMMM on synthetic MMM data
 
+## TRACE experiments
+
+For TRACE-specific forecasting, MTA, MBSR, component sensitivity, and parameter-matched experiments, see [`TRACE/README.md`](TRACE/README.md). The supplement distinguishes recorded results, independently retrained experiments and original-checkpoint verification, with explicit artifact requirements.
+
 ## Reproducing the results
 
 [`docs/reproduce.md`](docs/reproduce.md) lists the exact command behind every row of the results
